@@ -6,7 +6,7 @@ import LoadingSpinner from '../common/LoadingSpinner';
 import api from '../../utils/api';
 
 const TransactionHistory = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -49,10 +49,12 @@ const TransactionHistory = () => {
                   <TableRow>
                     <TableHead>{t('common.date')}</TableHead>
                     <TableHead>{t('shetkari.cropName')}</TableHead>
-                    <TableHead>{t('vyapari.farmer')}</TableHead>
+                    <TableHead>{t('receipt.traderName')}</TableHead>
                     <TableHead>{t('shetkari.quantity')}</TableHead>
+                    <TableHead>{t('shetkari.vehicleName')}</TableHead>
                     <TableHead>{t('shetkari.soldPrice')}</TableHead>
                     <TableHead>{t('shetkari.totalAmount')}</TableHead>
+                    <TableHead>{t('receipt.receiptCode')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -66,10 +68,12 @@ const TransactionHistory = () => {
                       <TableCell>
                         {txn.quantity} {t(`units.${txn.unit}`)}
                       </TableCell>
-                      <TableCell>₹{txn.price}</TableCell>
+                      <TableCell>{txn.vehicleName || '-'}</TableCell>
+                      <TableCell>Rs. {txn.price}</TableCell>
                       <TableCell className="font-semibold text-green-600">
-                        ₹{txn.totalAmount.toLocaleString()}
+                        Rs. {txn.totalAmount.toLocaleString()}
                       </TableCell>
+                      <TableCell className="font-mono text-xs">{txn.receiptCode || '-'}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

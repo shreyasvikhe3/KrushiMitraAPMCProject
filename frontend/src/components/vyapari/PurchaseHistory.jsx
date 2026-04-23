@@ -51,8 +51,10 @@ const PurchaseHistory = () => {
                     <TableHead>{t('shetkari.cropName')}</TableHead>
                     <TableHead>{t('vyapari.farmer')}</TableHead>
                     <TableHead>{t('shetkari.quantity')}</TableHead>
+                    <TableHead>{t('shetkari.vehicleName')}</TableHead>
                     <TableHead>{t('shetkari.soldPrice')}</TableHead>
                     <TableHead>{t('shetkari.totalAmount')}</TableHead>
+                    <TableHead>{t('receipt.receiptCode')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -66,10 +68,12 @@ const PurchaseHistory = () => {
                       <TableCell>
                         {purchase.quantity} {t(`units.${purchase.unit}`)}
                       </TableCell>
-                      <TableCell>₹{purchase.price}</TableCell>
+                      <TableCell>{purchase.vehicleName || '-'}</TableCell>
+                      <TableCell>Rs. {purchase.price}</TableCell>
                       <TableCell className="font-semibold text-green-600">
-                        ₹{purchase.totalAmount.toLocaleString()}
+                        Rs. {purchase.totalAmount.toLocaleString()}
                       </TableCell>
+                      <TableCell className="font-mono text-xs">{purchase.receiptCode || '-'}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

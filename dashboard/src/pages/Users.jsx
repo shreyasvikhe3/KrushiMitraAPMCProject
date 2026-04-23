@@ -121,14 +121,14 @@ const Users = () => {
 
   return (
     <Layout>
-      <div data-testid="users-page">
+      <div className="admin-reveal" data-testid="users-page">
         <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">{t('userManagement')}</h1>
 
           <div className="flex flex-col gap-2 sm:flex-row">
             <button
               onClick={handleExportCSV}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2.5 text-white transition hover:bg-emerald-700 sm:w-auto"
+              className="admin-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2.5 text-white transition hover:bg-emerald-700 sm:w-auto"
               data-testid="export-csv-button"
             >
               <Download size={18} />
@@ -137,7 +137,7 @@ const Users = () => {
 
             <button
               onClick={handleExportPDF}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-rose-500 px-4 py-2.5 text-white transition hover:bg-rose-600 sm:w-auto"
+              className="admin-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-rose-500 px-4 py-2.5 text-white transition hover:bg-rose-600 sm:w-auto"
               data-testid="export-pdf-button"
             >
               <Download size={18} />
@@ -146,7 +146,7 @@ const Users = () => {
           </div>
         </div>
 
-        <div className="mb-6 rounded-[28px] border border-white/70 bg-white/80 p-4 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75 sm:p-6">
+        <div className="admin-surface admin-reveal mb-6 p-4 sm:p-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div>
               <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">{t('search')}</label>
@@ -155,7 +155,7 @@ const Users = () => {
                 <input
                   type="text"
                   placeholder={t('search')}
-                  className="w-full rounded-2xl border border-slate-200 bg-white/90 py-2.5 pl-10 pr-4 text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white dark:focus:ring-emerald-900/30"
+                  className="admin-input py-2.5 pl-10 pr-4"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -165,7 +165,7 @@ const Users = () => {
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="rounded-2xl border border-slate-200 bg-white/90 p-2.5 text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white dark:focus:ring-emerald-900/30"
+              className="admin-input p-2.5"
             >
               <option value="all">{t('allRoles')}</option>
               <option value="shetkari">{t('farmers')}</option>
@@ -176,7 +176,7 @@ const Users = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-2xl border border-slate-200 bg-white/90 p-2.5 text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white dark:focus:ring-emerald-900/30"
+              className="admin-input p-2.5"
             >
               <option value="all">{t('allStatus')}</option>
               <option value="approved">{t('approved')}</option>
@@ -185,9 +185,9 @@ const Users = () => {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[28px] border border-white/70 bg-white/80 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75">
+        <div className="admin-surface admin-reveal overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] table-auto text-sm">
+            <table className="w-full min-w-[640px] table-auto text-sm sm:min-w-[760px]">
               <thead className="bg-slate-100/80 dark:bg-slate-950/80">
                 <tr>
                   <th className="p-3 text-left text-slate-600 dark:text-slate-300">{t('user')}</th>

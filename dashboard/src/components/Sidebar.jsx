@@ -30,7 +30,7 @@ const Sidebar = ({ open, onClose }) => {
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col border-r border-slate-800 bg-[linear-gradient(180deg,#052e16_0%,#0f172a_42%,#020617_100%)] text-white shadow-2xl transition-transform duration-300 lg:w-64 ${
+      className={`admin-reveal fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col border-r border-slate-800 bg-[linear-gradient(180deg,#052e16_0%,#0f172a_42%,#020617_100%)] text-white shadow-2xl transition-transform duration-300 lg:w-64 ${
         open ? 'translate-x-0' : '-translate-x-full'
       } lg:translate-x-0`}
     >
@@ -74,7 +74,7 @@ const Sidebar = ({ open, onClose }) => {
             onClose();
             logout();
           }}
-          className="mx-3 mt-4 flex w-[calc(100%-1.5rem)] items-center gap-3 rounded-2xl px-4 py-3 text-left text-slate-200 transition-colors hover:bg-white/10"
+          className="admin-btn mx-3 mt-4 flex w-[calc(100%-1.5rem)] items-center gap-3 rounded-2xl px-4 py-3 text-left text-slate-200 transition-colors hover:bg-white/10"
           data-testid="logout-button"
         >
           <LogOut size={20} />

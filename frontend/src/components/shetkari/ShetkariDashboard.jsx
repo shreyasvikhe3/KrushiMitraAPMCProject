@@ -15,21 +15,31 @@ const ShetkariDashboard = () => {
   });
 
   useEffect(() => {
+    let isMounted = true;
+
     const fetchStats = async () => {
       try {
         const res = await api.get('/shetkari/stats');
-        setStats({
-          myCrops: res.data.myCrops,
-          bids: res.data.bids,
-          sold: res.data.sold,
-          totalAmount: res.data.totalAmount
-        });
+        if (isMounted) {
+          setStats({
+            myCrops: res.data.myCrops,
+            bids: res.data.bids,
+            sold: res.data.sold,
+            totalAmount: res.data.totalAmount
+          });
+        }
       } catch (error) {
         console.log('Error fetching stats:', error);
       }
     };
 
     fetchStats();
+    const intervalId = window.setInterval(fetchStats, 30000);
+
+    return () => {
+      isMounted = false;
+      window.clearInterval(intervalId);
+    };
   }, []);
 
   return (

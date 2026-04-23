@@ -123,6 +123,20 @@ const renderPdfTable = (doc, title, columns, rows, summaryLines = []) => {
   }
 };
 
+const formatReceiptResponse = (transaction) => ({
+  receiptCode: transaction.receiptCode || `KM-REC-${transaction.id}`,
+  transactionId: transaction.id,
+  cropName: transaction.cropName,
+  farmerName: transaction.farmerName,
+  traderName: transaction.traderName,
+  quantity: transaction.quantity,
+  unit: transaction.unit,
+  price: transaction.price,
+  totalAmount: transaction.totalAmount,
+  vehicleName: transaction.vehicleName,
+  transactionDate: transaction.transactionDate
+});
+
 // @desc    Get dashboard statistics
 // @route   GET /api/admin/dashboard-stats
 // @access  Private (Admin/Superadmin)
@@ -492,6 +506,42 @@ const getAllTransactions = async (req, res) => {
   }
 };
 
+// @desc    Scan receipt code and fetch receipt details
+// @route   POST /api/admin/receipt/scan
+// @access  Private (Admin/Superadmin)
+const scanReceipt = async (req, res) => {
+  try {
+    const { receiptCode } = req.body;
+
+    if (!receiptCode) {
+      return res.status(400).json({ message: 'Receipt code is required' });
+    }
+
+    const normalizedCode = receiptCode.trim();
+    const fallbackTxnId = normalizedCode.startsWith('KM-REC-')
+      ? normalizedCode.replace('KM-REC-', '')
+      : normalizedCode;
+
+    const transaction = await Transaction.findOne({
+      $or: [
+        { receiptCode: normalizedCode },
+        { id: fallbackTxnId }
+      ]
+    });
+
+    if (!transaction) {
+      return res.status(404).json({ message: 'Receipt not found for scanned code' });
+    }
+
+    res.json({
+      receipt: formatReceiptResponse(transaction)
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Error scanning receipt code' });
+  }
+};
+
 // @desc    Get all market prices
 // @route   GET /api/admin/market-prices
 // @access  Private (Admin/Superadmin)
@@ -750,6 +800,7 @@ module.exports = {
   updateBid,
   deleteBid,
   getAllTransactions,
+  scanReceipt,
   getAllMarketPrices,
   updateMarketPrice,
   deleteMarketPrice,

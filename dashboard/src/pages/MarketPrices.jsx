@@ -105,7 +105,7 @@ const MarketPrices = () => {
 
   return (
     <Layout>
-      <div data-testid="market-prices-page">
+      <div className="admin-reveal" data-testid="market-prices-page">
         <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">{t('marketPrices')}</h1>
           <div className="flex flex-col gap-2 sm:flex-row">
@@ -115,7 +115,7 @@ const MarketPrices = () => {
                 setFormData(initialFormData);
                 setShowModal(true);
               }}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-4 py-2.5 text-white transition-colors hover:bg-sky-600 sm:w-auto"
+              className="admin-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-4 py-2.5 text-white transition-colors hover:bg-sky-600 sm:w-auto"
               data-testid="add-price-button"
             >
               <Plus size={18} />
@@ -123,7 +123,7 @@ const MarketPrices = () => {
             </button>
             <button
               onClick={handleExportCSV}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2.5 text-white transition-colors hover:bg-emerald-700 sm:w-auto"
+              className="admin-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2.5 text-white transition-colors hover:bg-emerald-700 sm:w-auto"
               data-testid="export-csv-button"
             >
               <Download size={18} />
@@ -135,7 +135,7 @@ const MarketPrices = () => {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 sm:gap-6">
           {prices.length > 0 ? (
             prices.map((price) => (
-              <div key={price._id} className="rounded-[28px] border border-white/70 bg-white/80 p-6 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75" data-testid={`price-card-${price._id}`}>
+              <div key={price._id} className="admin-surface admin-lift admin-reveal p-6" data-testid={`price-card-${price._id}`}>
                 <div className="mb-4 flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white">{price.cropName}</h3>
@@ -196,7 +196,7 @@ const MarketPrices = () => {
 
         {showModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
-            <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-[28px] border border-white/70 bg-white/92 p-6 shadow-2xl backdrop-blur dark:border-slate-800 dark:bg-slate-950/92 sm:p-8">
+            <div className="admin-surface max-h-[90vh] w-full max-w-md overflow-y-auto p-6 shadow-2xl sm:p-8">
               <h2 className="mb-6 font-display text-2xl font-bold text-slate-900 dark:text-white">
                 {editingPrice ? t('editMarketPrice') : t('addMarketPrice')}
               </h2>
@@ -208,7 +208,7 @@ const MarketPrices = () => {
                     value={formData.cropName}
                     onChange={(e) => setFormData({ ...formData, cropName: e.target.value })}
                     required
-                    className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-white"
+                    className="admin-input px-4 py-2"
                   />
                 </div>
                 <div>
@@ -218,7 +218,7 @@ const MarketPrices = () => {
                     value={formData.cropNameMarathi}
                     onChange={(e) => setFormData({ ...formData, cropNameMarathi: e.target.value })}
                     required
-                    className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-white"
+                    className="admin-input px-4 py-2"
                   />
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -229,7 +229,7 @@ const MarketPrices = () => {
                       value={formData.minPrice}
                       onChange={(e) => setFormData({ ...formData, minPrice: e.target.value })}
                       required
-                      className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-white"
+                      className="admin-input px-4 py-2"
                     />
                   </div>
                   <div>
@@ -239,7 +239,7 @@ const MarketPrices = () => {
                       value={formData.maxPrice}
                       onChange={(e) => setFormData({ ...formData, maxPrice: e.target.value })}
                       required
-                      className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-white"
+                      className="admin-input px-4 py-2"
                     />
                   </div>
                   <div>
@@ -249,7 +249,7 @@ const MarketPrices = () => {
                       value={formData.avgPrice}
                       onChange={(e) => setFormData({ ...formData, avgPrice: e.target.value })}
                       required
-                      className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-white"
+                      className="admin-input px-4 py-2"
                     />
                   </div>
                 </div>
@@ -258,7 +258,7 @@ const MarketPrices = () => {
                   <select
                     value={formData.unit}
                     onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                    className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-white"
+                    className="admin-input px-4 py-2"
                   >
                     <option value="kg">Kg</option>
                     <option value="quintal">Quintal</option>
@@ -268,7 +268,7 @@ const MarketPrices = () => {
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <button
                     type="submit"
-                    className="flex-1 rounded-2xl bg-emerald-600 px-4 py-2.5 font-semibold text-white transition-colors hover:bg-emerald-700"
+                    className="admin-btn flex-1 rounded-2xl bg-emerald-600 px-4 py-2.5 font-semibold text-white transition-colors hover:bg-emerald-700"
                     data-testid="modal-save-button"
                   >
                     {t('save')}
@@ -276,7 +276,7 @@ const MarketPrices = () => {
                   <button
                     type="button"
                     onClick={() => setShowModal(false)}
-                    className="flex-1 rounded-2xl bg-slate-200 px-4 py-2.5 font-semibold text-slate-800 transition-colors hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+                    className="admin-btn flex-1 rounded-2xl bg-slate-200 px-4 py-2.5 font-semibold text-slate-800 transition-colors hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
                     data-testid="modal-cancel-button"
                   >
                     {t('cancel')}

@@ -117,9 +117,29 @@
     "quickLinks": "Quick Links",
     "contactInfo": "Contact Info",
     "home": "Home",
+    "aboutUs": "About Us",
     "dashboard": "Dashboard",
     "register": "Register",
     "forgotPassword": "Forgot Password"
+  },
+  "about": {
+    "badge": "About APMC",
+    "title": "KrushiMitra & APMC Nandgaon",
+    "description": "KrushiMitra supports APMC Nandgaon with a transparent digital flow for registrations, crop listings, bids, market price updates, and transaction tracking.",
+    "highlights": {
+      "market": "Market Operations",
+      "marketText": "APMC Nandgaon coordinates farmer-trader activities and ensures smoother market functioning.",
+      "transparency": "Transparency",
+      "transparencyText": "Digital records make approvals, bids, and transactions easier to monitor and audit.",
+      "support": "Farmer Support",
+      "supportText": "The platform is designed to improve communication, faster approvals, and better price visibility."
+    },
+    "officersTitle": "APMC Officer Team",
+    "officersSubtitle": "This list updates dynamically from registered approved officer accounts.",
+    "totalOfficers": "Officers",
+    "loading": "Loading officer information...",
+    "noOfficers": "No approved officers available yet.",
+    "notAvailable": "Not available"
   },
   "theme": {
     "dark": "Dark",
@@ -136,6 +156,8 @@
     "quantity": "Quantity",
     "unit": "Unit",
     "basePrice": "Base Price",
+    "vehicleName": "Vehicle Name/Number",
+    "vehiclePlaceholder": "MH 12 AB 1234",
     "description": "Description",
     "status": {
       "available": "Available",
@@ -179,6 +201,7 @@
     "dashboard": "Officer Dashboard",
     "userManagement": "User Management",
     "allTransactions": "All Transactions",
+    "scanReceipt": "Scan Receipt",
     "reports": "Reports",
     "marketPrices": "Update Market Prices",
     "pendingApprovals": "Pending Approvals",
@@ -224,6 +247,63 @@
     "approved": "Approved",
     "rejected": "Rejected",
     "accountPendingApproval": "Your account is pending approval. Please contact APMC office."
+  },
+  "receipt": {
+    "qrGeneratedTitle": "Auction QR Generated",
+    "scanInstruction": "Ask APMC officer to scan this QR to view the official receipt.",
+    "scanPageTitle": "Scan Auction Receipt",
+    "scanQrTitle": "Scan QR With Camera",
+    "manualEntryTitle": "Or Enter Receipt Code Manually",
+    "receiptCodePlaceholder": "Example: KM-REC-TXN_...",
+    "verifyReceipt": "Verify Receipt",
+    "startScanning": "Start Scanning",
+    "stopScanning": "Stop Scanning",
+    "scanning": "Scanning...",
+    "scanFailed": "Could not verify receipt from scanned code.",
+    "cameraNotSupported": "Camera QR scanning is not supported on this device/browser. Use manual receipt code entry.",
+    "cameraPermissionError": "Unable to access camera. Please allow camera permission and try again.",
+    "receiptTitle": "Auction Receipt",
+    "receiptCode": "Receipt Code",
+    "transactionId": "Transaction ID",
+    "traderName": "Trader Name"
+  },
+  "chatbot": {
+    "open": "Open farmer help chatbot",
+    "title": "Farmer Help Assistant",
+    "subtitle": "Ask in Marathi or English",
+    "welcome": "Namaskar! I can help with registration, login, adding crop, bids, and transaction history.",
+    "greetingReply": "Hello! Ask me anything about using KrushiMitra farmer features.",
+    "emptyPrompt": "Please type your question.",
+    "fallback": "I can help with registration, login, crop upload, bids, and transactions. Try one of the quick questions below.",
+    "typing": "Typing...",
+    "serviceError": "Sorry, I couldn't connect to AI help right now. Please try again.",
+    "inputPlaceholder": "Type your question...",
+    "faq": {
+      "register": {
+        "q": "How to register?",
+        "a": "Go to Register, fill full name, username, email, phone, password, select role as Farmer, and submit. After approval, login is allowed."
+      },
+      "login": {
+        "q": "How to login?",
+        "a": "Open Login page, enter username and password. If your account is approved, you will reach Farmer Dashboard."
+      },
+      "addCrop": {
+        "q": "How to add crop?",
+        "a": "After login, open Add Crop. Enter crop names, quantity, unit, base price, and vehicle number/name, then submit."
+      },
+      "bids": {
+        "q": "How to view bids?",
+        "a": "Open My Crops, choose a crop with bidding status, click View Bids. You can accept or reject bids there."
+      },
+      "transactions": {
+        "q": "How to see transactions?",
+        "a": "Go to Farmer section -> Transactions. You can view date, crop, quantity, vehicle, price, total amount, and receipt code."
+      },
+      "resetPassword": {
+        "q": "Forgot password?",
+        "a": "Click Forgot Password on login screen, enter email, verify OTP, and set a new password."
+      }
+    }
   },
   "crops": {
     "wheat": "Wheat",

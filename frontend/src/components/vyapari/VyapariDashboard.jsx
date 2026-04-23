@@ -1,11 +1,46 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import api from '../../utils/api';
 
 const VyapariDashboard = () => {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const [stats, setStats] = useState({
+    myBids: 0,
+    acceptedBids: 0,
+    purchases: 0,
+    totalAmount: 0
+  });
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchStats = async () => {
+      try {
+        const response = await api.get('/vyapari/stats');
+        if (isMounted) {
+          setStats({
+            myBids: response.data?.myBids || 0,
+            acceptedBids: response.data?.acceptedBids || 0,
+            purchases: response.data?.purchases || 0,
+            totalAmount: response.data?.totalAmount || 0
+          });
+        }
+      } catch (error) {
+        console.error('Error fetching vyapari stats:', error);
+      }
+    };
+
+    fetchStats();
+    const intervalId = window.setInterval(fetchStats, 30000);
+
+    return () => {
+      isMounted = false;
+      window.clearInterval(intervalId);
+    };
+  }, []);
 
   return (
     <div className="mx-auto max-w-7xl">
@@ -26,10 +61,10 @@ const VyapariDashboard = () => {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 sm:gap-6">
-        <StatCard title={t('vyapari.myBids')} value={0} />
-        <StatCard title={t('vyapari.bidStatus.accepted')} value={0} />
-        <StatCard title={t('vyapari.purchases')} value={0} />
-        <StatCard title={t('shetkari.totalAmount')} value="Rs. 0" />
+        <StatCard title={t('vyapari.myBids')} value={stats.myBids} />
+        <StatCard title={t('vyapari.bidStatus.accepted')} value={stats.acceptedBids} />
+        <StatCard title={t('vyapari.purchases')} value={stats.purchases} />
+        <StatCard title={t('shetkari.totalAmount')} value={`Rs. ${Number(stats.totalAmount || 0).toLocaleString()}`} />
       </div>
     </div>
   );

@@ -24,6 +24,7 @@ const Footer = () => {
 
   const quickLinks = [
     { label: t('footer.home'), to: '/' },
+    { label: t('footer.aboutUs'), to: '/about' },
     { label: isAuthenticated ? t('footer.dashboard') : t('auth.login'), to: isAuthenticated ? getDashboardLink() : '/login' },
     { label: t('footer.register'), to: '/register' },
     { label: t('footer.forgotPassword'), to: '/forgot-password' }

@@ -114,9 +114,36 @@ const getPurchaseHistory = async (req, res) => {
   }
 };
 
+// @desc    Get vyapari dashboard stats
+// @route   GET /api/vyapari/stats
+// @access  Private (Vyapari only)
+const getDashboardStats = async (req, res) => {
+  try {
+    const myBids = await Bid.countDocuments({ traderId: req.user.id });
+    const acceptedBids = await Bid.countDocuments({ traderId: req.user.id, status: 'accepted' });
+    const purchases = await Transaction.countDocuments({ traderId: req.user.id });
+
+    const transactionSum = await Transaction.aggregate([
+      { $match: { traderId: req.user.id } },
+      { $group: { _id: null, total: { $sum: '$totalAmount' } } }
+    ]);
+
+    res.json({
+      myBids,
+      acceptedBids,
+      purchases,
+      totalAmount: transactionSum[0]?.total || 0
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Error fetching dashboard stats' });
+  }
+};
+
 module.exports = {
   getAvailableCrops,
   placeBid,
   getMyBids,
-  getPurchaseHistory
+  getPurchaseHistory,
+  getDashboardStats
 };

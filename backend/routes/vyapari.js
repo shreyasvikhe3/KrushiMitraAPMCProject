@@ -6,7 +6,8 @@ const {
   getAvailableCrops,
   placeBid,
   getMyBids,
-  getPurchaseHistory
+  getPurchaseHistory,
+  getDashboardStats
 } = require('../controllers/vyapariController');
 const { protect } = require('../middleware/auth');
 const { checkRole } = require('../middleware/roleCheck');
@@ -17,6 +18,7 @@ router.use(checkRole('vyapari'));
 
 // Get available crops
 router.get('/crops', getAvailableCrops);
+router.get('/stats', getDashboardStats);
 
 // Place bid
 router.post(

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AuthProvider } from './context/AuthContext';
@@ -10,6 +10,9 @@ import Footer from './components/common/Footer';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import RoleDashboardLayout from './components/common/RoleDashboardLayout';
 import HomeMarketTicker from './components/common/HomeMarketTicker';
+import SplashScreen from './components/common/SplashScreen';
+import AboutUs from './components/common/AboutUs';
+import HelpChatbot from './components/common/HelpChatbot';
 
 import Login from './components/auth/Login';
 import Register from './components/auth/Register';
@@ -35,6 +38,7 @@ import UserManagement from './components/karmachari/UserManagement';
 import AllTransactions from './components/karmachari/AllTransactions';
 import Reports from './components/karmachari/Reports';
 import UpdateMarketPrices from './components/karmachari/UpdateMarketPrices';
+import ScanReceipt from './components/karmachari/ScanReceipt';
 
 const Home = () => {
   const { t } = useTranslation();
@@ -156,6 +160,22 @@ const Home = () => {
 };
 
 function App() {
+  const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    const splashTimer = window.setTimeout(() => {
+      setShowSplash(false);
+    }, 2300);
+
+    return () => {
+      window.clearTimeout(splashTimer);
+    };
+  }, []);
+
+  if (showSplash) {
+    return <SplashScreen />;
+  }
+
   return (
     <AuthProvider>
       <BrowserRouter>
@@ -166,6 +186,7 @@ function App() {
           <main className="flex-grow">
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/about" element={<AboutUs />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -214,6 +235,7 @@ function App() {
                 <Route path="dashboard" element={<KarmachariDashboard />} />
                 <Route path="users" element={<UserManagement />} />
                 <Route path="transactions" element={<AllTransactions />} />
+                <Route path="scan-receipt" element={<ScanReceipt />} />
                 <Route path="reports" element={<Reports />} />
                 <Route path="market-prices" element={<UpdateMarketPrices />} />
               </Route>
@@ -223,6 +245,7 @@ function App() {
           </main>
 
           <Footer />
+          <HelpChatbot />
         </div>
       </BrowserRouter>
     </AuthProvider>

@@ -20,6 +20,7 @@ const AddCrop = () => {
     quantity: '',
     unit: 'quintal',
     basePrice: '',
+    vehicleName: '',
     description: ''
   });
 
@@ -59,13 +60,13 @@ const AddCrop = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="cropNameMarathi">{t('shetkari.cropName')} (मराठी)</Label>
+                <Label htmlFor="cropNameMarathi">{t('shetkari.cropName')} (Marathi)</Label>
                 <Input
                   id="cropNameMarathi"
                   required
                   value={formData.cropNameMarathi}
                   onChange={(e) => setFormData({ ...formData, cropNameMarathi: e.target.value })}
-                  placeholder="गहू, तांदूळ, कापूस..."
+                  placeholder="???, ??????, ?????..."
                 />
               </div>
 
@@ -99,7 +100,7 @@ const AddCrop = () => {
               </div>
 
               <div className="space-y-2 md:col-span-2">
-                <Label htmlFor="basePrice">{t('shetkari.basePrice')} (₹ per {formData.unit})</Label>
+                <Label htmlFor="basePrice">{t('shetkari.basePrice')} (Rs per {formData.unit})</Label>
                 <Input
                   id="basePrice"
                   type="number"
@@ -107,6 +108,17 @@ const AddCrop = () => {
                   value={formData.basePrice}
                   onChange={(e) => setFormData({ ...formData, basePrice: e.target.value })}
                   placeholder="2000"
+                />
+              </div>
+
+              <div className="space-y-2 md:col-span-2">
+                <Label htmlFor="vehicleName">{t('shetkari.vehicleName')}</Label>
+                <Input
+                  id="vehicleName"
+                  required
+                  value={formData.vehicleName}
+                  onChange={(e) => setFormData({ ...formData, vehicleName: e.target.value })}
+                  placeholder={t('shetkari.vehiclePlaceholder')}
                 />
               </div>
 

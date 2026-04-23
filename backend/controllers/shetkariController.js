@@ -1,13 +1,14 @@
 const Crop = require('../models/Crop');
 const Bid = require('../models/Bid');
 const Transaction = require('../models/Transaction');
+const QRCode = require('qrcode');
 
 // @desc    Add new crop
 // @route   POST /api/shetkari/crops
 // @access  Private (Shetkari only)
 const addCrop = async (req, res) => {
   try {
-    const { cropName, cropNameMarathi, quantity, unit, basePrice, description } = req.body;
+    const { cropName, cropNameMarathi, quantity, unit, basePrice, vehicleName, description } = req.body;
 
     const crop = await Crop.create({
       farmerId: req.user.id,
@@ -17,6 +18,7 @@ const addCrop = async (req, res) => {
       quantity,
       unit,
       basePrice,
+      vehicleName,
       description
     });
 
@@ -92,8 +94,10 @@ const updateBidStatus = async (req, res) => {
       crop.soldDate = new Date();
       await crop.save();
 
+      const receiptCode = `KM-REC-TXN_${Date.now()}_${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+
       // Create transaction
-      await Transaction.create({
+      const transaction = await Transaction.create({
         cropId: crop.id,
         farmerId: req.user.id,
         farmerName: req.user.fullName,
@@ -102,8 +106,10 @@ const updateBidStatus = async (req, res) => {
         cropName: crop.cropName,
         quantity: crop.quantity,
         unit: crop.unit,
+        vehicleName: crop.vehicleName,
         price: bid.bidAmount,
-        totalAmount: bid.bidAmount * crop.quantity
+        totalAmount: bid.bidAmount * crop.quantity,
+        receiptCode
       });
 
       // Reject other bids
@@ -111,6 +117,20 @@ const updateBidStatus = async (req, res) => {
         { cropId: crop.id, id: { $ne: bidId } },
         { status: 'rejected' }
       );
+
+      const qrCodeImage = await QRCode.toDataURL(transaction.receiptCode, {
+        width: 260,
+        margin: 1
+      });
+
+      return res.json({
+        message: `Bid ${status} successfully`,
+        bid,
+        transaction: {
+          ...transaction.toObject(),
+          qrCodeImage
+        }
+      });
     } else {
       bid.status = 'rejected';
       await bid.save();
@@ -120,6 +140,38 @@ const updateBidStatus = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: 'Error updating bid status' });
+  }
+};
+
+// @desc    Get shetkari dashboard stats
+// @route   GET /api/shetkari/stats
+// @access  Private (Shetkari only)
+const getDashboardStats = async (req, res) => {
+  try {
+    const myCrops = await Crop.countDocuments({ farmerId: req.user.id });
+    const sold = await Crop.countDocuments({ farmerId: req.user.id, status: 'sold' });
+
+    const myCropIds = await Crop.find({ farmerId: req.user.id }).select('id');
+    const cropIds = myCropIds.map((crop) => crop.id);
+
+    const bids = cropIds.length
+      ? await Bid.countDocuments({ cropId: { $in: cropIds }, status: 'pending' })
+      : 0;
+
+    const transactionSum = await Transaction.aggregate([
+      { $match: { farmerId: req.user.id } },
+      { $group: { _id: null, total: { $sum: '$totalAmount' } } }
+    ]);
+
+    res.json({
+      myCrops,
+      bids,
+      sold,
+      totalAmount: transactionSum[0]?.total || 0
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Error fetching dashboard stats' });
   }
 };
 
@@ -141,5 +193,6 @@ module.exports = {
   getMyCrops,
   getBidsOnCrop,
   updateBidStatus,
-  getMyTransactions
+  getMyTransactions,
+  getDashboardStats
 };

@@ -7,7 +7,8 @@ const {
   getMyCrops,
   getBidsOnCrop,
   updateBidStatus,
-  getMyTransactions
+  getMyTransactions,
+  getDashboardStats
 } = require('../controllers/shetkariController');
 const { protect } = require('../middleware/auth');
 const { checkRole } = require('../middleware/roleCheck');
@@ -24,6 +25,7 @@ router.post(
     body('cropNameMarathi').trim().notEmpty().withMessage('Crop name in Marathi is required'),
     body('quantity').isNumeric().withMessage('Quantity must be a number'),
     body('basePrice').isNumeric().withMessage('Base price must be a number'),
+    body('vehicleName').trim().notEmpty().withMessage('Vehicle name/number is required'),
     validate
   ],
   addCrop
@@ -31,6 +33,7 @@ router.post(
 
 // Get my crops
 router.get('/crops', getMyCrops);
+router.get('/stats', getDashboardStats);
 
 // Get bids on specific crop
 router.get('/bids/:cropId', getBidsOnCrop);

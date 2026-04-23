@@ -6,6 +6,7 @@ const {
   getAllUsers,
   updateUserStatus,
   getAllTransactions,
+  scanReceipt,
   getReports,
   updateMarketPrice,
   getMarketPrices
@@ -23,6 +24,14 @@ router.put('/users/:userId', updateUserStatus);
 
 // Transactions
 router.get('/transactions', getAllTransactions);
+router.post(
+  '/receipt/scan',
+  [
+    body('receiptCode').trim().notEmpty().withMessage('Receipt code is required'),
+    validate
+  ],
+  scanReceipt
+);
 
 // Reports
 router.get('/reports', getReports);

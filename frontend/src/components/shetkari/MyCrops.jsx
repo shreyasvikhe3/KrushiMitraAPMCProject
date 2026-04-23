@@ -67,7 +67,7 @@ const MyCrops = () => {
           {crops.map((crop) => (
             <Card key={crop.id} className="hover:shadow-lg transition-shadow">
               <CardHeader>
-                <div className="flex justify-between items-start">
+                <div className="flex justify-between items-start gap-3">
                   <CardTitle className="text-lg">
                     {i18n.language === 'mr' ? crop.cropNameMarathi : crop.cropName}
                   </CardTitle>
@@ -84,18 +84,22 @@ const MyCrops = () => {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">{t('shetkari.basePrice')}:</span>
-                    <span className="font-semibold">₹{crop.basePrice}</span>
+                    <span className="font-semibold">Rs. {crop.basePrice}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">{t('shetkari.vehicleName')}:</span>
+                    <span className="font-semibold">{crop.vehicleName || '-'}</span>
                   </div>
                   {crop.status === 'sold' && (
                     <>
                       <div className="flex justify-between">
                         <span className="text-gray-600">{t('shetkari.soldPrice')}:</span>
-                        <span className="font-semibold text-green-600">₹{crop.soldPrice}</span>
+                        <span className="font-semibold text-green-600">Rs. {crop.soldPrice}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">{t('shetkari.totalAmount')}:</span>
                         <span className="font-semibold text-green-600">
-                          ₹{(crop.soldPrice * crop.quantity).toLocaleString()}
+                          Rs. {(crop.soldPrice * crop.quantity).toLocaleString()}
                         </span>
                       </div>
                     </>

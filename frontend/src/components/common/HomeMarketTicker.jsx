@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import api from '../../utils/api';
 
@@ -35,11 +35,6 @@ const HomeMarketTicker = () => {
       window.clearInterval(intervalId);
     };
   }, []);
-
-  const loopedPrices = useMemo(() => {
-    if (!prices.length) return [];
-    return [...prices, ...prices];
-  }, [prices]);
 
   if (loading) {
     return (
@@ -78,36 +73,40 @@ const HomeMarketTicker = () => {
         <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white via-white/70 to-transparent dark:from-slate-900 dark:via-slate-900/70" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white via-white/70 to-transparent dark:from-slate-900 dark:via-slate-900/70" />
 
-        <div className="home-market-marquee flex w-max gap-4 px-3">
-          {loopedPrices.map((price, index) => (
-            <div
-              key={`${price.id}-${index}`}
-              className="min-w-[220px] rounded-2xl border border-white bg-white/95 px-4 py-3 shadow-sm sm:min-w-[250px] dark:border-slate-800 dark:bg-slate-950/90 surface-lift"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-base font-semibold text-slate-900 dark:text-white">
-                    {i18n.language === 'mr' ? price.cropNameMarathi : price.cropName}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    {t('home.marketTicker.avgPriceLabel')} Rs. {price.avgPrice} / {t(`units.${price.unit}`)}
-                  </p>
-                </div>
-                <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-200">
-                  {t('home.marketTicker.updated')}
-                </span>
-              </div>
+        <div className="home-market-marquee-track">
+          {[0, 1].map((groupIndex) => (
+            <div className="home-market-marquee-group" key={`group-${groupIndex}`} aria-hidden={groupIndex === 1}>
+              {prices.map((price) => (
+                <div
+                  key={`${groupIndex}-${price.id}`}
+                  className="home-market-marquee-card min-w-[220px] rounded-2xl border border-white bg-white/95 px-4 py-3 shadow-sm sm:min-w-[250px] dark:border-slate-800 dark:bg-slate-950/90 surface-lift"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-base font-semibold text-slate-900 dark:text-white">
+                        {i18n.language === 'mr' ? price.cropNameMarathi : price.cropName}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        {t('home.marketTicker.avgPriceLabel')} Rs. {price.avgPrice} / {t(`units.${price.unit}`)}
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-200">
+                      {t('home.marketTicker.updated')}
+                    </span>
+                  </div>
 
-              <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
-                <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{t('karmachari.minPrice')}</p>
-                  <p className="mt-1 font-semibold text-slate-900 dark:text-white">Rs. {price.minPrice}</p>
+                  <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                    <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">{t('karmachari.minPrice')}</p>
+                      <p className="mt-1 font-semibold text-slate-900 dark:text-white">Rs. {price.minPrice}</p>
+                    </div>
+                    <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">{t('karmachari.maxPrice')}</p>
+                      <p className="mt-1 font-semibold text-slate-900 dark:text-white">Rs. {price.maxPrice}</p>
+                    </div>
+                  </div>
                 </div>
-                <div className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-900">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{t('karmachari.maxPrice')}</p>
-                  <p className="mt-1 font-semibold text-slate-900 dark:text-white">Rs. {price.maxPrice}</p>
-                </div>
-              </div>
+              ))}
             </div>
           ))}
         </div>

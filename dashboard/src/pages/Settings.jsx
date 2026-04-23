@@ -10,10 +10,10 @@ const Settings = () => {
 
   return (
     <Layout>
-      <div data-testid="settings-page">
+      <div className="admin-reveal" data-testid="settings-page">
         <h1 className="mb-8 font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">{t('settingsTitle')}</h1>
 
-        <div className="mb-6 rounded-[28px] border border-white/70 bg-white/80 p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75 sm:p-6">
+        <div className="admin-surface admin-lift admin-reveal mb-6 p-5 sm:p-6">
           <div className="mb-6 flex items-center gap-3">
             <User className="text-slate-600 dark:text-slate-300" size={24} />
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">{t('accountInformation')}</h2>
@@ -43,7 +43,7 @@ const Settings = () => {
           </div>
         </div>
 
-        <div className="mb-6 rounded-[28px] border border-white/70 bg-white/80 p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75 sm:p-6">
+        <div className="admin-surface admin-lift admin-reveal mb-6 p-5 sm:p-6">
           <div className="mb-6 flex items-center gap-3">
             <Shield className="text-slate-600 dark:text-slate-300" size={24} />
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">{t('rolePermissions')}</h2>
@@ -77,7 +77,7 @@ const Settings = () => {
           </div>
         </div>
 
-        <div className="rounded-[28px] border border-white/70 bg-white/80 p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75 sm:p-6">
+        <div className="admin-surface admin-lift admin-reveal p-5 sm:p-6">
           <div className="mb-6 flex items-center gap-3">
             <Info className="text-slate-600 dark:text-slate-300" size={24} />
             <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">{t('systemInformation')}</h2>

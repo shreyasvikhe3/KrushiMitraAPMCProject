@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Download, Search } from 'lucide-react';
+import { Download, ScanLine, Search } from 'lucide-react';
 import Layout from '../components/Layout';
 import api from '../utils/api';
 import { useLanguage } from '../context/LanguageContext';
@@ -10,6 +10,10 @@ const Transactions = () => {
   const [filteredTransactions, setFilteredTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [receiptCode, setReceiptCode] = useState('');
+  const [receiptResult, setReceiptResult] = useState(null);
+  const [scanLoading, setScanLoading] = useState(false);
+  const [scanError, setScanError] = useState('');
 
   useEffect(() => {
     fetchTransactions();
@@ -77,6 +81,25 @@ const Transactions = () => {
 
   const totalValue = filteredTransactions.reduce((sum, txn) => sum + txn.totalAmount, 0);
 
+  const handleVerifyReceipt = async (e) => {
+    e.preventDefault();
+    const code = receiptCode.trim();
+    if (!code) return;
+
+    setScanLoading(true);
+    setScanError('');
+    setReceiptResult(null);
+
+    try {
+      const response = await api.post('/admin/receipt/scan', { receiptCode: code });
+      setReceiptResult(response.data?.receipt || null);
+    } catch (error) {
+      setScanError(error.response?.data?.message || 'Unable to verify receipt code');
+    } finally {
+      setScanLoading(false);
+    }
+  };
+
   if (loading) {
     return (
       <Layout>
@@ -87,13 +110,13 @@ const Transactions = () => {
 
   return (
     <Layout>
-      <div data-testid="transactions-page">
+      <div className="admin-reveal" data-testid="transactions-page">
         <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">{t('transactions')}</h1>
           <div className="flex flex-col gap-2 sm:flex-row">
             <button
               onClick={handleExportCSV}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2.5 text-white transition-colors hover:bg-emerald-700 sm:w-auto"
+              className="admin-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2.5 text-white transition-colors hover:bg-emerald-700 sm:w-auto"
               data-testid="export-csv-button"
             >
               <Download size={18} />
@@ -101,7 +124,7 @@ const Transactions = () => {
             </button>
             <button
               onClick={handleExportPDF}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-rose-500 px-4 py-2.5 text-white transition-colors hover:bg-rose-600 sm:w-auto"
+              className="admin-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-rose-500 px-4 py-2.5 text-white transition-colors hover:bg-rose-600 sm:w-auto"
               data-testid="export-pdf-button"
             >
               <Download size={18} />
@@ -110,7 +133,7 @@ const Transactions = () => {
           </div>
         </div>
 
-        <div className="mb-6 rounded-[28px] bg-gradient-to-r from-emerald-500 to-emerald-700 p-5 text-white shadow-[0_22px_55px_rgba(22,163,74,0.28)] sm:p-6">
+        <div className="admin-lift mb-6 rounded-[28px] bg-gradient-to-r from-emerald-500 to-emerald-700 p-5 text-white shadow-[0_22px_55px_rgba(22,163,74,0.28)] sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm opacity-90">{t('totalTransactionValue')}</p>
@@ -125,7 +148,7 @@ const Transactions = () => {
           </div>
         </div>
 
-        <div className="mb-6 rounded-[28px] border border-white/70 bg-white/80 p-4 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75 sm:p-6">
+        <div className="admin-surface admin-reveal mb-6 p-4 sm:p-6">
           <div className="relative">
             <Search className="absolute left-3 top-3 text-slate-400 dark:text-slate-500" size={18} />
             <input
@@ -133,17 +156,56 @@ const Transactions = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={t('search')}
-              className="w-full rounded-2xl border border-slate-200 bg-white/90 py-2 pl-10 pr-4 focus:border-transparent focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white"
+              className="admin-input py-2 pl-10 pr-4"
               data-testid="search-input"
             />
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[28px] border border-white/70 bg-white/80 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75">
+        <div className="admin-surface admin-reveal mb-6 p-4 sm:p-6">
+          <div className="mb-3 flex items-center gap-2 text-slate-900 dark:text-white">
+            <ScanLine size={18} />
+            <h2 className="text-lg font-semibold">QR/Receipt Verification</h2>
+          </div>
+          <form onSubmit={handleVerifyReceipt} className="flex flex-col gap-3 sm:flex-row">
+            <input
+              type="text"
+              value={receiptCode}
+              onChange={(e) => setReceiptCode(e.target.value)}
+              placeholder="Enter receipt code or transaction ID"
+              className="admin-input"
+            />
+            <button
+              type="submit"
+              className="admin-btn rounded-2xl bg-emerald-600 px-5 py-2.5 font-semibold text-white hover:bg-emerald-700"
+              disabled={scanLoading}
+            >
+              {scanLoading ? 'Verifying...' : 'Verify'}
+            </button>
+          </form>
+
+          {scanError && <p className="mt-3 text-sm text-rose-600 dark:text-rose-300">{scanError}</p>}
+
+          {receiptResult && (
+            <div className="mt-4 grid grid-cols-1 gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-sm dark:border-emerald-900/60 dark:bg-emerald-950/30 sm:grid-cols-2">
+              <p><span className="font-semibold">Receipt Code:</span> {receiptResult.receiptCode}</p>
+              <p><span className="font-semibold">Transaction ID:</span> {receiptResult.transactionId}</p>
+              <p><span className="font-semibold">Crop:</span> {receiptResult.cropName}</p>
+              <p><span className="font-semibold">Farmer:</span> {receiptResult.farmerName}</p>
+              <p><span className="font-semibold">Trader:</span> {receiptResult.traderName}</p>
+              <p><span className="font-semibold">Vehicle:</span> {receiptResult.vehicleName || 'N/A'}</p>
+              <p><span className="font-semibold">Quantity:</span> {receiptResult.quantity} {receiptResult.unit}</p>
+              <p><span className="font-semibold">Amount:</span> Rs. {Number(receiptResult.totalAmount || 0).toLocaleString()}</p>
+            </div>
+          )}
+        </div>
+
+        <div className="admin-surface admin-reveal overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] table-auto divide-y divide-slate-200 dark:divide-slate-800">
+            <table className="w-full min-w-[980px] table-auto divide-y divide-slate-200 dark:divide-slate-800">
               <thead className="bg-slate-100/80 dark:bg-slate-950/80">
                 <tr>
+                  <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300">Receipt</th>
                   <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300">{t('transactionId')}</th>
                   <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300">{t('crop')}</th>
                   <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300">{t('farmer')}</th>
@@ -157,6 +219,9 @@ const Transactions = () => {
                 {filteredTransactions.length > 0 ? (
                   filteredTransactions.map((txn) => (
                     <tr key={txn.id} data-testid={`transaction-row-${txn.id}`}>
+                      <td className="whitespace-nowrap px-6 py-4 font-mono text-xs text-slate-600 dark:text-slate-300">
+                        {txn.receiptCode || `KM-REC-${txn.id}`}
+                      </td>
                       <td className="whitespace-nowrap px-6 py-4 font-mono text-sm text-slate-500 dark:text-slate-400">
                         {txn.id.substring(0, 12)}...
                       </td>
@@ -176,7 +241,7 @@ const Transactions = () => {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="7" className="px-6 py-4 text-center text-slate-500 dark:text-slate-400">
+                    <td colSpan="8" className="px-6 py-4 text-center text-slate-500 dark:text-slate-400">
                       {t('noTransactionsFound')}
                     </td>
                   </tr>

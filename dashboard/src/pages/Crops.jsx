@@ -87,12 +87,12 @@ const Crops = () => {
 
   return (
     <Layout>
-      <div data-testid="crops-page">
+      <div className="admin-reveal" data-testid="crops-page">
         <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">{t('cropManagement')}</h1>
           <button
             onClick={handleExportCSV}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2.5 text-white transition-colors hover:bg-emerald-700 sm:w-auto"
+            className="admin-btn flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2.5 text-white transition-colors hover:bg-emerald-700 sm:w-auto"
             data-testid="export-csv-button"
           >
             <Download size={18} />
@@ -100,7 +100,7 @@ const Crops = () => {
           </button>
         </div>
 
-        <div className="mb-6 rounded-[28px] border border-white/70 bg-white/80 p-4 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75 sm:p-6">
+        <div className="admin-surface admin-reveal mb-6 p-4 sm:p-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">{t('search')}</label>
@@ -111,7 +111,7 @@ const Crops = () => {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder={t('search')}
-                  className="w-full rounded-2xl border border-slate-200 bg-white/90 py-2 pl-10 pr-4 focus:border-transparent focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white"
+                  className="admin-input py-2 pl-10 pr-4"
                   data-testid="search-input"
                 />
               </div>
@@ -121,7 +121,7 @@ const Crops = () => {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white"
+                className="admin-input px-4 py-2"
                 data-testid="status-filter"
               >
                 <option value="all">{t('allStatus')}</option>
@@ -134,9 +134,9 @@ const Crops = () => {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[28px] border border-white/70 bg-white/80 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75">
+        <div className="admin-surface admin-reveal overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] table-auto divide-y divide-slate-200 dark:divide-slate-800">
+            <table className="w-full min-w-[700px] table-auto divide-y divide-slate-200 dark:divide-slate-800 sm:min-w-[840px]">
               <thead className="bg-slate-100/80 dark:bg-slate-950/80">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300">{t('crop')}</th>

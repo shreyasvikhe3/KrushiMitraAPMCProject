@@ -43,6 +43,10 @@ const transactionSchema = new mongoose.Schema(
       type: String,
       required: true
     },
+    vehicleName: {
+      type: String,
+      required: true
+    },
     price: {
       type: Number,
       required: true
@@ -50,6 +54,12 @@ const transactionSchema = new mongoose.Schema(
     totalAmount: {
       type: Number,
       required: true
+    },
+    receiptCode: {
+      type: String,
+      unique: true,
+      sparse: true,
+      index: true
     },
     transactionDate: {
       type: Date,

@@ -14,27 +14,41 @@ const KarmachariDashboard = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let isMounted = true;
+
     const fetchStats = async () => {
       try {
         const response = await api.get('/karmachari/reports');
-        setStats({
-          users: response.data?.users || {},
-          crops: response.data?.crops || {},
-          transactions: response.data?.transactions || {}
-        });
+        if (isMounted) {
+          setStats({
+            users: response.data?.users || {},
+            crops: response.data?.crops || {},
+            transactions: response.data?.transactions || {}
+          });
+        }
       } catch (error) {
         console.error('Error fetching stats:', error);
-        setStats({
-          users: {},
-          crops: {},
-          transactions: {}
-        });
+        if (isMounted) {
+          setStats({
+            users: {},
+            crops: {},
+            transactions: {}
+          });
+        }
       } finally {
-        setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
     fetchStats();
+    const intervalId = window.setInterval(fetchStats, 30000);
+
+    return () => {
+      isMounted = false;
+      window.clearInterval(intervalId);
+    };
   }, []);
 
   if (loading) return <LoadingSpinner />;

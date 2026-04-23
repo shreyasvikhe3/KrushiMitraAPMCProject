@@ -72,6 +72,54 @@ const getAllTransactions = async (req, res) => {
   }
 };
 
+// @desc    Scan receipt code and fetch receipt details
+// @route   POST /api/karmachari/receipt/scan
+// @access  Private (Karmachari only)
+const scanReceipt = async (req, res) => {
+  try {
+    const { receiptCode } = req.body;
+
+    if (!receiptCode) {
+      return res.status(400).json({ message: 'Receipt code is required' });
+    }
+
+    const normalizedCode = receiptCode.trim();
+    const fallbackTxnId = normalizedCode.startsWith('KM-REC-')
+      ? normalizedCode.replace('KM-REC-', '')
+      : normalizedCode;
+
+    const transaction = await Transaction.findOne({
+      $or: [
+        { receiptCode: normalizedCode },
+        { id: fallbackTxnId }
+      ]
+    });
+
+    if (!transaction) {
+      return res.status(404).json({ message: 'Receipt not found for scanned code' });
+    }
+
+    res.json({
+      receipt: {
+        receiptCode: transaction.receiptCode || `KM-REC-${transaction.id}`,
+        transactionId: transaction.id,
+        cropName: transaction.cropName,
+        farmerName: transaction.farmerName,
+        traderName: transaction.traderName,
+        quantity: transaction.quantity,
+        unit: transaction.unit,
+        price: transaction.price,
+        totalAmount: transaction.totalAmount,
+        vehicleName: transaction.vehicleName,
+        transactionDate: transaction.transactionDate
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Error scanning receipt code' });
+  }
+};
+
 // @desc    Get reports/statistics
 // @route   GET /api/karmachari/reports
 // @access  Private (Karmachari only)
@@ -187,6 +235,7 @@ module.exports = {
   getAllUsers,
   updateUserStatus,
   getAllTransactions,
+  scanReceipt,
   getReports,
   updateMarketPrice,
   getMarketPrices

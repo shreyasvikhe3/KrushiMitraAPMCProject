@@ -1,5 +1,7 @@
 const express = require('express');
 const router = express.Router();
+const { body } = require('express-validator');
+const { validate } = require('../utils/validators');
 const {
   getDashboardStats,
   getAllUsers,
@@ -13,6 +15,7 @@ const {
   updateBid,
   deleteBid,
   getAllTransactions,
+  scanReceipt,
   getAllMarketPrices,
   updateMarketPrice,
   deleteMarketPrice,
@@ -52,6 +55,14 @@ router.delete('/bids/:bidId', deleteBid);
 
 // Transaction management
 router.get('/transactions', getAllTransactions);
+router.post(
+  '/receipt/scan',
+  [
+    body('receiptCode').trim().notEmpty().withMessage('Receipt code is required'),
+    validate
+  ],
+  scanReceipt
+);
 
 // Market price management
 router.get('/market-prices', getAllMarketPrices);

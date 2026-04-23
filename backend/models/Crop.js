@@ -38,6 +38,11 @@ const cropSchema = new mongoose.Schema(
       type: Number,
       required: true
     },
+    vehicleName: {
+      type: String,
+      required: true,
+      trim: true
+    },
     description: {
       type: String
     },

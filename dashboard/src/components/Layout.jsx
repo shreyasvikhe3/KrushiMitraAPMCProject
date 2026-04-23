@@ -45,7 +45,7 @@ const Layout = ({ children }) => {
                 <button
                   type="button"
                   onClick={() => setLanguage('en')}
-                  className={`rounded-xl px-2 py-1 text-xs font-medium sm:px-3 ${
+                  className={`admin-btn rounded-xl px-2 py-1 text-xs font-medium sm:px-3 ${
                     language === 'en'
                       ? 'bg-emerald-600 text-white shadow-sm'
                       : 'text-slate-600 dark:text-slate-300'
@@ -56,13 +56,13 @@ const Layout = ({ children }) => {
                 <button
                   type="button"
                   onClick={() => setLanguage('mr')}
-                  className={`rounded-xl px-2 py-1 text-xs font-medium sm:px-3 ${
+                  className={`admin-btn rounded-xl px-2 py-1 text-xs font-medium sm:px-3 ${
                     language === 'mr'
                       ? 'bg-emerald-600 text-white shadow-sm'
                       : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
-                  मराठी
+                  {'\u092e\u0930\u093e\u0920\u0940'}
                 </button>
               </div>
               <ThemeToggle />
@@ -77,7 +77,7 @@ const Layout = ({ children }) => {
           </div>
         </header>
 
-        <main className="min-h-[calc(100vh-81px)] px-4 py-6 sm:px-6 lg:px-8">
+        <main className="min-h-[calc(100vh-81px)] px-3 py-5 sm:px-6 lg:px-8">
           <div className="mx-auto w-full max-w-7xl">{children}</div>
         </main>
       </div>

@@ -45,6 +45,12 @@ const Navbar = () => {
           </Link>
 
           <div className="flex flex-wrap items-center gap-3 sm:justify-end">
+            <Link
+              to="/about"
+              className="rounded-xl border border-emerald-200 bg-white/85 px-3 py-1.5 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 dark:border-emerald-900/60 dark:bg-slate-900/80 dark:text-emerald-200 dark:hover:bg-slate-900"
+            >
+              {t('footer.aboutUs')}
+            </Link>
             <LanguageToggle />
             <ThemeToggle />
 

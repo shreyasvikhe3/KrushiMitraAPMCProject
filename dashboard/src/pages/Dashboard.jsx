@@ -96,13 +96,13 @@ const Dashboard = () => {
 
   return (
     <Layout>
-      <div data-testid="admin-dashboard">
+      <div className="admin-reveal" data-testid="admin-dashboard">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.28em] text-emerald-700 dark:text-emerald-300">Overview</p>
             <h1 className="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white">{t('dashboardOverview')}</h1>
           </div>
-          <div className="rounded-2xl border border-white/70 bg-white/75 px-4 py-3 text-sm text-slate-600 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300">
+          <div className="admin-surface px-4 py-3 text-sm text-slate-600 dark:text-slate-300">
             {t('adminSubtitle')}
           </div>
         </div>
@@ -111,7 +111,7 @@ const Dashboard = () => {
           {statCards.map((card) => (
             <div
               key={card.titleKey}
-              className="rounded-[28px] border border-white/70 bg-white/80 p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-[0_20px_50px_rgba(2,6,23,0.35)] sm:p-6"
+              className="admin-surface admin-lift admin-reveal p-5 sm:p-6"
               data-testid={`stat-card-${card.titleKey}`}
             >
               <div className="mb-4 flex items-center justify-between gap-4">
@@ -139,7 +139,7 @@ const Dashboard = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-          <div className="rounded-[28px] border border-white/70 bg-white/80 p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75 sm:p-6">
+          <div className="admin-surface admin-lift admin-reveal p-5 sm:p-6">
             <h2 className="mb-4 font-display text-2xl font-bold text-slate-900 dark:text-white">{t('recentUsers')}</h2>
             <div className="space-y-3">
               {stats?.recentActivities?.recentUsers?.length > 0 ? (
@@ -160,7 +160,7 @@ const Dashboard = () => {
             </div>
           </div>
 
-          <div className="rounded-[28px] border border-white/70 bg-white/80 p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/75 sm:p-6">
+          <div className="admin-surface admin-lift admin-reveal p-5 sm:p-6">
             <h2 className="mb-4 font-display text-2xl font-bold text-slate-900 dark:text-white">{t('recentTransactions')}</h2>
             <div className="space-y-3">
               {stats?.recentActivities?.recentTransactions?.length > 0 ? (

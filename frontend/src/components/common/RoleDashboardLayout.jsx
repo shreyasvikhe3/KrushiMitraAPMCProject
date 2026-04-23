@@ -12,7 +12,8 @@ import {
   ShoppingBag,
   Users,
   Receipt,
-  LineChart
+  LineChart,
+  ScanLine
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -42,6 +43,7 @@ const roleConfigs = {
       { to: '/karmachari/dashboard', labelKey: 'karmachari.dashboard', icon: LayoutDashboard, end: true },
       { to: '/karmachari/users', labelKey: 'karmachari.userManagement', icon: Users },
       { to: '/karmachari/transactions', labelKey: 'karmachari.allTransactions', icon: Receipt },
+      { to: '/karmachari/scan-receipt', labelKey: 'karmachari.scanReceipt', icon: ScanLine },
       { to: '/karmachari/market-prices', labelKey: 'karmachari.marketPrices', icon: BadgeIndianRupee },
       { to: '/karmachari/reports', labelKey: 'karmachari.reports', icon: LineChart }
     ]

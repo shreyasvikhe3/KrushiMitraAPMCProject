@@ -14,6 +14,7 @@ const ViewBids = () => {
   const navigate = useNavigate();
   const [bids, setBids] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [receiptData, setReceiptData] = useState(null);
 
   useEffect(() => {
     fetchBids();
@@ -33,8 +34,13 @@ const ViewBids = () => {
 
   const handleBidAction = async (bidId, status) => {
     try {
-      await api.put(`/shetkari/bids/${bidId}`, { status });
+      const response = await api.put(`/shetkari/bids/${bidId}`, { status });
       toast.success(`Bid ${status} successfully`);
+
+      if (status === 'accepted' && response.data?.transaction) {
+        setReceiptData(response.data.transaction);
+      }
+
       fetchBids();
     } catch (error) {
       toast.error(error.response?.data?.message || 'Error updating bid');
@@ -51,6 +57,29 @@ const ViewBids = () => {
           {t('common.back')}
         </Button>
       </div>
+
+      {receiptData && (
+        <Card className="mb-6 border-emerald-200 bg-emerald-50/60">
+          <CardHeader>
+            <CardTitle>{t('receipt.qrGeneratedTitle')}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-[220px_1fr]">
+              <div className="rounded-xl bg-white p-3 shadow-sm">
+                <img src={receiptData.qrCodeImage} alt="Auction receipt QR" className="mx-auto w-full max-w-[190px]" />
+              </div>
+              <div className="space-y-2 text-sm text-slate-700">
+                <p><span className="font-semibold">{t('receipt.receiptCode')}:</span> {receiptData.receiptCode}</p>
+                <p><span className="font-semibold">{t('shetkari.cropName')}:</span> {receiptData.cropName}</p>
+                <p><span className="font-semibold">{t('shetkari.quantity')}:</span> {receiptData.quantity} {t(`units.${receiptData.unit}`)}</p>
+                <p><span className="font-semibold">{t('shetkari.vehicleName')}:</span> {receiptData.vehicleName}</p>
+                <p><span className="font-semibold">{t('shetkari.soldPrice')}:</span> Rs. {receiptData.price}</p>
+                <p className="text-xs text-slate-500">{t('receipt.scanInstruction')}</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {bids.length === 0 ? (
         <Card>
@@ -87,7 +116,7 @@ const ViewBids = () => {
                 <div className="space-y-2">
                   <div className="flex justify-between text-lg font-semibold">
                     <span>{t('shetkari.bidAmount')}:</span>
-                    <span className="text-green-600">₹{bid.bidAmount}</span>
+                    <span className="text-green-600">Rs. {bid.bidAmount}</span>
                   </div>
                   {bid.message && (
                     <div className="mt-2 p-3 bg-gray-50 rounded">
